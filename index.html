@@ -4,57 +4,23 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Document</title>
+        <script src="./rps.js" defer></script>
+        <link rel="stylesheet" href="./style.css">
     </head>
     <body>
-        
-        <script>
+        <div class="buttons">
+            <button id="start">Start</button>
+            <button class="choice" id="rock">Rock</button>
+            <button class="choice" id="paper">Paper</button>
+            <button class="choice" id="scissors">Scissors</button>
+            <button id="stop">Stop</button>
+        </div>
 
-            let humanScore = 0, computerScore = 0;
-
-            let getRandomInt = max => Math.floor(Math.random() * max) + 1;
-            
-            let getComputerChoice = () => {
-                let num = getRandomInt(3);
-                switch(num){
-                    case 1:
-                        return "rock";
-                    case 2:
-                        return "paper";
-                    case 3:
-                        return "scissors";
-                }
-            }
-
-            let getHumanChoice = () => prompt("Please select one: Rock, Paper or Scissors").toLowerCase();
-
-            function playRound(humanChoice, computerChoice) {
-                if (humanChoice === "rock" && computerChoice === "scissors" || humanChoice === "paper" && computerChoice === "rock" || humanChoice === "scissors" && computerChoice === "rock") {
-                    humanScore += 1;
-                    console.log(`You win! Your ${humanChoice} beats Computer's ${computerChoice}.\n`);
-                }
-                else if (humanChoice === computerChoice) {
-                    console.log(`It's a tie! You both chose ${humanChoice}.\n`);
-                    return;
-                }
-                else {
-                    computerScore += 1;
-                    console.log(`You lose! Your ${humanChoice} loses to Computer's ${computerChoice}.\n`);
-                }
-                return;
-            }
-
-            function playGame() {
-                playRound(getHumanChoice(), getComputerChoice());
-                playRound(getHumanChoice(), getComputerChoice());
-                playRound(getHumanChoice(), getComputerChoice());
-                playRound(getHumanChoice(), getComputerChoice());
-                playRound(getHumanChoice(), getComputerChoice());
-            }
-            
-            playGame();
-
-            console.log(`\nScores for human: ${humanScore};\nScores for computer: ${computerScore}.\n`);
-        </script>
-
+        <div id="result">
+            <h2>Round Result: </h2>
+            <div id="single-round"></div>
+            <h2>Total Scores: </h2>
+            <div id="score-board"></div>
+        </div>
     </body>
 </html>
